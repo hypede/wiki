@@ -1,5 +1,6 @@
 ---
 title: Desktop
+about: Icons, Files, widgets, island
 ---
 # Desktop
 
@@ -24,6 +25,8 @@ GIF…** for a file of your own. They pause when maximised windows cover the des
 Speed is adjustable; Lite mode turns them off.
 
 ## Widgets
+
+![Desktop widgets: calendar, clock, system load and a note](img/widgets.webp)
 
 | Widget | Shows |
 |---|---|

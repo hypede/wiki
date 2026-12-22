@@ -1,5 +1,6 @@
 ---
 title: Keys and gestures
+about: Keyboard, touchpad, mouse
 ---
 # Keys and gestures
 

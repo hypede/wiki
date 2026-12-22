@@ -1,5 +1,6 @@
 ---
 title: Themes and the theme store
+about: Store, publishing, file format
 ---
 # Themes and the theme store
 

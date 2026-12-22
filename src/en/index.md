@@ -1,20 +1,46 @@
 ---
 title: Getting started
+about: Install, first sign-in
 ---
 # Getting started
 
 HypeDE is a Chrome OS–style desktop that runs on top of an unmodified GNOME Shell. It installs as a
 separate session: your regular GNOME stays as it was, and HypeDE keeps its own settings.
 
+<figure class="map">
+<img src="img/desktop.webp" alt="The HypeDE desktop: a shelf at the bottom, widgets on the right">
+<a class="start" style="--x:1.6;--h:9" href="launcher.html">Launcher</a>
+<a class="" style="--x:46.5;--h:9" href="desktop.html#files">Files</a>
+<a class="" style="--x:57;--h:22" href="settings.html">Settings</a>
+<a class="end" style="--x:91.2;--h:9" href="#where-things-are">Calendar and notifications</a>
+<a class="end" style="--x:96.6;--h:22" href="modes.html#turning-a-mode-on">Quick settings</a>
+<a class="end plain" style="--x:77;--h:72" href="desktop.html#widgets">Widgets</a>
+</figure>
+
 ## Install
 
-Arch Linux, CachyOS and other Arch-based systems with GNOME Shell 48–50:
+One command for Arch Linux, CachyOS and Arch Linux ARM with GNOME Shell 48–51:
+
+```
+curl -fsSL https://hypede.xyz/install.sh | bash
+```
+
+[The script](https://hypede.xyz/install.sh) adds the HypeDE repository to `/etc/pacman.conf` (the old file stays next to
+it as `pacman.conf.hypede-backup`), updates the system and installs the package. pacman shows the full list and asks
+before installing.
+
+### Build it yourself
+
+Update the system first with `sudo pacman -Syu`: with an old package list pacman looks for versions the mirrors no
+longer have, and the build stops with error 404.
 
 ```
 git clone https://github.com/hypede/hypede
 cd hypede/packaging
 makepkg -si
 ```
+
+### Optional parts
 
 KDE modules for Settings are optional. Without one, its row in Settings names the package to install:
 
@@ -23,8 +49,8 @@ sudo pacman -S plasma-nm bluedevil plasma-pa print-manager plasma-workspace \
                plasma-desktop kde-cli-tools flatpak-kcm kinfocenter power-profiles-daemon
 ```
 
-The AI assistant needs `webkitgtk-6.0`. Other distributions: `make && sudo make install`, see the
-[README](https://github.com/hypede/hypede#other-distributions) for dependencies.
+The AI assistant needs `webkitgtk-6.0`. Other distributions: `make && sudo make install`, the
+dependencies are listed in the [PKGBUILD](https://github.com/hypede/hypede/blob/main/packaging/PKGBUILD).
 
 ## First sign-in
 

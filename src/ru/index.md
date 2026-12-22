@@ -1,20 +1,46 @@
 ---
 title: Начало работы
+about: Установка, первый вход
 ---
 # Начало работы
 
 HypeDE — рабочий стол в духе Chrome OS поверх нетронутого GNOME Shell. Он ставится отдельным сеансом:
 обычный GNOME остаётся как был, а у HypeDE свои настройки.
 
+<figure class="map">
+<img src="img/desktop.webp" alt="Рабочий стол HypeDE: полка внизу, виджеты справа">
+<a class="start" style="--x:1.6;--h:9" href="launcher.html">Лаунчер</a>
+<a class="" style="--x:46.5;--h:9" href="desktop.html#файлы">Файлы</a>
+<a class="" style="--x:57;--h:22" href="settings.html">Настройки</a>
+<a class="end" style="--x:91.2;--h:9" href="#где-что-находится">Календарь и уведомления</a>
+<a class="end" style="--x:96.6;--h:22" href="modes.html#как-включить">Быстрые настройки</a>
+<a class="end plain" style="--x:77;--h:72" href="desktop.html#виджеты">Виджеты</a>
+</figure>
+
 ## Установка
 
-Arch Linux, CachyOS и другие системы на базе Arch с GNOME Shell 48–50:
+Одна команда для Arch Linux, CachyOS и Arch Linux ARM с GNOME Shell 48–51:
+
+```
+curl -fsSL https://hypede.xyz/install.sh | bash
+```
+
+[Скрипт](https://hypede.xyz/install.sh) добавит репозиторий HypeDE в `/etc/pacman.conf` (прежний файл останется рядом
+под именем `pacman.conf.hypede-backup`), обновит систему и поставит пакет. Перед установкой pacman покажет весь список
+и спросит подтверждение.
+
+### Собрать самому
+
+Сначала обновите систему: `sudo pacman -Syu`. Со старым списком пакетов pacman ищет версии, которых на зеркалах уже
+нет, и сборка останавливается с ошибкой 404.
 
 ```
 git clone https://github.com/hypede/hypede
 cd hypede/packaging
 makepkg -si
 ```
+
+### По желанию
 
 Модули KDE для «Настроек» необязательны. Если модуля нет, его строка в «Настройках» подскажет, какой
 пакет поставить:
@@ -24,8 +50,8 @@ sudo pacman -S plasma-nm bluedevil plasma-pa print-manager plasma-workspace \
                plasma-desktop kde-cli-tools flatpak-kcm kinfocenter power-profiles-daemon
 ```
 
-ИИ-помощнику нужен `webkitgtk-6.0`. Другие дистрибутивы: `make && sudo make install`, зависимости —
-в [README](https://github.com/hypede/hypede#other-distributions).
+ИИ-помощнику нужен `webkitgtk-6.0`. Другие дистрибутивы: `make && sudo make install`, зависимости
+перечислены в [PKGBUILD](https://github.com/hypede/hypede/blob/main/packaging/PKGBUILD).
 
 ## Первый вход
 

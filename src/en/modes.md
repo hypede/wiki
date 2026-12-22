@@ -1,5 +1,6 @@
 ---
 title: Focus modes
+about: Work, game, study
 ---
 # Focus modes
 
@@ -12,6 +13,8 @@ A focus mode switches several things at once and puts them back when you turn it
 | Study | Do Not Disturb, balanced power, Lagoon theme |
 
 ## Turning a mode on
+
+![Quick settings above the tray: the Focus tile has an arrow that lists the modes](img/quick-settings.webp)
 
 - the **Focus** tile in quick settings — its arrow lists the modes;
 - or type `mode`, `mode game` in the launcher.

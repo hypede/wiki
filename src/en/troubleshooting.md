@@ -1,5 +1,6 @@
 ---
 title: Troubleshooting
+about: Slow, broken, reset, logs
 ---
 # Troubleshooting
 

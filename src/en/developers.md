@@ -1,5 +1,6 @@
 ---
 title: For developers
+about: Build, layout, translations
 ---
 # For developers
 
@@ -35,8 +36,8 @@ tools/             generators, translations, dev scripts
 
 ## Translations
 
-English is the source. Russian strings live in `tools/i18n/settings_ru.py` (Settings) and
-`tools/i18n/po_ru.py` (shell). `make pot` regenerates `po/`.
+English is the source; Russian, Ukrainian and German are translated. The strings live in
+`tools/i18n/settings_{ru,uk,de}.py` (Settings) and `tools/i18n/po_{ru,uk,de}.py` (shell and apps). `make pot` regenerates `po/`.
 
 ## Tests
 

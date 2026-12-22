@@ -1,9 +1,12 @@
 ---
 title: Windows
+about: Buttons, effects, session
 ---
 # Windows
 
 ## Title bar buttons
+
+![Hovering over the maximise button of Files opens the Window layout menu: two splits, Full screen and Float](img/windows.webp)
 
 Minimise, maximise and close are shown for GTK 3, GTK 4 and libadwaita apps. Qt apps get GNOME-style
 title bars with `qadwaitadecorations-qt6` (AUR). Change the buttons in *Settings → Personalization →
@@ -13,7 +16,7 @@ Windows*. If an app still shows only a close button, see [Troubleshooting](troub
 
 | Effect | What it does | Switch |
 |---|---|---|
-| Soft animations | windows grow in with a slight spring and fade out | *Window animations* |
+| Soft animations | windows grow slightly as they open and shrink as they close | *Window animations* |
 | Genie minimise | the window flows into its shelf icon | *Genie minimize* |
 | Jelly windows | the window bends a little while you drag it and springs back | *Jelly windows* |
 | Rounded corners | for apps that draw square corners without a shadow | *Rounded window corners* |

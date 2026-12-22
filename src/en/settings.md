@@ -1,9 +1,12 @@
 ---
 title: Settings
+about: Pages, VPN, backup
 ---
 # Settings
 
 One window for everything, laid out like Chrome OS: search at the top, pages on the left.
+
+![Settings on the Shelf and launcher page: position, style, size, colours and blur of the shelf](img/settings.webp)
 
 | Page | What is there |
 |---|---|

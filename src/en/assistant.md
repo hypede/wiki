@@ -1,5 +1,6 @@
 ---
 title: AI assistant
+about: Providers, privacy
 ---
 # AI assistant
 

@@ -1,5 +1,6 @@
 ---
 title: Shelf and launcher
+about: Search, commands, auto-hide
 ---
 # Shelf and launcher
 
@@ -16,6 +17,8 @@ The shelf holds GNOME's own indicators, so everything that shows up in GNOME's t
   brings it out from the keyboard.
 
 ## The launcher
+
+![The launcher open above the shelf: search field, recent files and a grid of apps](img/launcher.webp)
 
 Press <kbd>Super</kbd> or click the circle. Start typing to search:
 
