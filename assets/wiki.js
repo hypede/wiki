@@ -73,7 +73,7 @@ function row({e, parts}, i) {
     const found = e.text.toLocaleLowerCase().indexOf(parts[0]);
     const at = found > 30 ? e.text.indexOf(' ', found - 30) + 1 : 0;
     const small = document.createElement('small');
-    small.append(e.section === e.title ? '' : `${e.title} · `, at ? '…' : '', marked(e.text.slice(at, at + 90).replace(/\s\S*$/, ''), parts), '…');
+    small.append(e.section === e.title ? '' : `${e.title} · `, at ? '…' : '', marked(`${e.text} `.slice(at, at + 90).replace(/\s\S*$/, ''), parts), '…');
     link.append(icon.cloneNode(true), marked(e.section, parts), small);
     return link;
 }
