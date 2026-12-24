@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,75..125,400..800&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="../assets/wiki.css?v=6a8d834f9f">
+<link rel="stylesheet" href="../assets/wiki.css?v=20fd6995ab">
 <script>document.documentElement.classList.add('js')</script>
 <script type="module" src="../assets/wiki.js?v=3d1e188c13"></script>
 </head>
@@ -52,9 +52,22 @@
 <p>Одна команда для Arch Linux, CachyOS и Arch Linux ARM с GNOME Shell 48–51:</p>
 <pre class="code"><code>curl -fsSL https://hypede.xyz/install.sh | bash
 </code></pre>
-<p><a href="https://hypede.xyz/install.sh">Скрипт</a> добавит репозиторий HypeDE в <code>/etc/pacman.conf</code> (прежний файл останется рядом
-под именем <code>pacman.conf.hypede-backup</code>), обновит систему и поставит пакет. Перед установкой pacman покажет весь список
-и спросит подтверждение.</p>
+<p><a href="https://hypede.xyz/install.sh">Скрипт</a> откроет меню: релиз, бета, альфа или старая версия. Он добавит репозиторий
+HypeDE в <code>/etc/pacman.conf</code> (прежний файл останется рядом под именем <code>pacman.conf.hypede-backup</code>) и обновит систему.
+Перед установкой pacman покажет весь список и спросит подтверждение.</p>
+<h3 id="обновить-сменить-версию-удалить">Обновить, сменить версию, удалить</h3>
+<p>Релиз обновляется вместе с системой: <code>sudo pacman -Syu</code>. Для всего остального запустите ту же команду ещё раз: в меню
+появятся обновление, переустановка и удаление. Меню можно пропустить, если сразу указать ключ, например:</p>
+<pre class="code"><code>curl -fsSL https://hypede.xyz/install.sh | bash -s -- --beta
+</code></pre>
+<ul>
+<li><code>--release</code>, <code>--beta</code>, <code>--alpha</code> — новейшая версия этого вида;</li>
+<li><code>--version 1.0.0</code> — старая версия, список покажет <code>--list</code>;</li>
+<li><code>--update</code> — обновить систему и HypeDE;</li>
+<li><code>--hold</code>, <code>--unhold</code> — не обновлять HypeDE вместе с системой и снова обновлять;</li>
+<li><code>--uninstall</code> — удалить HypeDE. Про ваши настройки и файлы HypeDE скрипт спросит отдельно.</li>
+</ul>
+<p>Версия старше релиза остаётся на месте, пока вы не выберете в меню Update.</p>
 <h3 id="собрать-самому">Собрать самому</h3>
 <p>Сначала обновите систему: <code>sudo pacman -Syu</code>. Со старым списком пакетов pacman ищет версии, которых на зеркалах уже
 нет, и сборка останавливается с ошибкой 404.</p>
@@ -126,6 +139,7 @@ makepkg -si
   <aside class="contents" aria-label="На этой странице"><span>На этой странице</span><div class="toc">
 <ul>
 <li><a href="#установка">Установка</a><ul>
+<li><a href="#обновить-сменить-версию-удалить">Обновить, сменить версию, удалить</a></li>
 <li><a href="#собрать-самому">Собрать самому</a></li>
 <li><a href="#по-желанию">По желанию</a></li>
 </ul>

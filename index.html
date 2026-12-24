@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,75..125,400..800&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/wiki.css?v=6a8d834f9f">
+<link rel="stylesheet" href="assets/wiki.css?v=20fd6995ab">
 <script>document.documentElement.classList.add('js')</script>
 <script type="module" src="assets/wiki.js?v=3d1e188c13"></script>
 </head>
@@ -52,9 +52,22 @@ separate session: your regular GNOME stays as it was, and HypeDE keeps its own s
 <p>One command for Arch Linux, CachyOS and Arch Linux ARM with GNOME Shell 48–51:</p>
 <pre class="code"><code>curl -fsSL https://hypede.xyz/install.sh | bash
 </code></pre>
-<p><a href="https://hypede.xyz/install.sh">The script</a> adds the HypeDE repository to <code>/etc/pacman.conf</code> (the old file stays next to
-it as <code>pacman.conf.hypede-backup</code>), updates the system and installs the package. pacman shows the full list and asks
-before installing.</p>
+<p><a href="https://hypede.xyz/install.sh">The script</a> opens a menu: the release, a beta, an alpha or an older version. It adds the
+HypeDE repository to <code>/etc/pacman.conf</code> (the old file stays next to it as <code>pacman.conf.hypede-backup</code>) and updates the
+system. pacman shows the full list and asks before installing.</p>
+<h3 id="update-change-the-version-remove">Update, change the version, remove</h3>
+<p>The release updates together with the system: <code>sudo pacman -Syu</code>. For everything else, run the same command again: the
+menu now has update, reinstall and remove as well. You can skip the menu with an option, for example:</p>
+<pre class="code"><code>curl -fsSL https://hypede.xyz/install.sh | bash -s -- --beta
+</code></pre>
+<ul>
+<li><code>--release</code>, <code>--beta</code>, <code>--alpha</code>: the newest version of that kind;</li>
+<li><code>--version 1.0.0</code>: an older version, <code>--list</code> shows them all;</li>
+<li><code>--update</code>: update the system and HypeDE;</li>
+<li><code>--hold</code>, <code>--unhold</code>: keep this version during system updates, or stop keeping it;</li>
+<li><code>--uninstall</code>: remove HypeDE. The script asks separately before it deletes your HypeDE settings and files.</li>
+</ul>
+<p>A version older than the release stays as it is until you choose Update.</p>
 <h3 id="build-it-yourself">Build it yourself</h3>
 <p>Update the system first with <code>sudo pacman -Syu</code>: with an old package list pacman looks for versions the mirrors no
 longer have, and the build stops with error 404.</p>
@@ -125,6 +138,7 @@ dependencies are listed in the <a href="https://github.com/hypede/hypede/blob/ma
   <aside class="contents" aria-label="On this page"><span>On this page</span><div class="toc">
 <ul>
 <li><a href="#install">Install</a><ul>
+<li><a href="#update-change-the-version-remove">Update, change the version, remove</a></li>
 <li><a href="#build-it-yourself">Build it yourself</a></li>
 <li><a href="#optional-parts">Optional parts</a></li>
 </ul>

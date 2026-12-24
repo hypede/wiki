@@ -25,9 +25,26 @@ One command for Arch Linux, CachyOS and Arch Linux ARM with GNOME Shell 48–51:
 curl -fsSL https://hypede.xyz/install.sh | bash
 ```
 
-[The script](https://hypede.xyz/install.sh) adds the HypeDE repository to `/etc/pacman.conf` (the old file stays next to
-it as `pacman.conf.hypede-backup`), updates the system and installs the package. pacman shows the full list and asks
-before installing.
+[The script](https://hypede.xyz/install.sh) opens a menu: the release, a beta, an alpha or an older version. It adds the
+HypeDE repository to `/etc/pacman.conf` (the old file stays next to it as `pacman.conf.hypede-backup`) and updates the
+system. pacman shows the full list and asks before installing.
+
+### Update, change the version, remove
+
+The release updates together with the system: `sudo pacman -Syu`. For everything else, run the same command again: the
+menu now has update, reinstall and remove as well. You can skip the menu with an option, for example:
+
+```
+curl -fsSL https://hypede.xyz/install.sh | bash -s -- --beta
+```
+
+- `--release`, `--beta`, `--alpha`: the newest version of that kind;
+- `--version 1.0.0`: an older version, `--list` shows them all;
+- `--update`: update the system and HypeDE;
+- `--hold`, `--unhold`: keep this version during system updates, or stop keeping it;
+- `--uninstall`: remove HypeDE. The script asks separately before it deletes your HypeDE settings and files.
+
+A version older than the release stays as it is until you choose Update.
 
 ### Build it yourself
 

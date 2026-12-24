@@ -104,7 +104,7 @@ pre.code {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px;
   margin: 0; padding: 9px 9px 9px 20px; border-radius: 16px; background: var(--field); line-height: 1.7;
 }
-pre.code code { padding-block: 9px; overflow-x: auto; }
+pre.code code { padding-block: 9px; white-space: pre-wrap; overflow-wrap: anywhere; }
 pre.code button {
   min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px;
   background: var(--soft); color: var(--ink); font: 500 0.9rem var(--body); cursor: pointer;
